@@ -23,7 +23,7 @@
 - [字段总览](../docs/07-hardware.md#2-字段总览)
 - [`joints_offsets` 怎么读](../docs/07-hardware.md#3-joints_offsets-怎么读最容易误解的一项)
 - [`imu_upside_down` 配错的后果](../docs/07-hardware.md#5-imu_upside_down最容易出事的一项)
-- [应用流程与回滚](../docs/07-hardware.md#8-应用一份新配置的流程)
+- [应用流程与回滚](../docs/07-hardware.md#8-应用一份新配置)
 
 ## 快速检查
 
