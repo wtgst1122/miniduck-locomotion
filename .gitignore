@@ -1,0 +1,41 @@
+# ---- 训练产物（体积大，不入库）----
+outputs/
+checkpoints/
+*.log
+*.console.log
+metrics.jsonl
+progress.json
+run_config.json
+
+# ---- 模型权重：只保留 policy/ 下的最终导出 ----
+*.pkl
+*.npz
+*.h5
+*.pt
+*.pth
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# ---- 编辑器 / 系统 ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+
+# ---- 临时文件 ----
+*.tmp
+*.bak
+*~
+.env
+
+# ---- 本地实验笔记（个人草稿，不入库）----
+scratch/
+todo.md
