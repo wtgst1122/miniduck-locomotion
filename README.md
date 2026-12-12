@@ -59,6 +59,7 @@
 | [04 · 奖励设计](docs/04-reward-design.md) | **核心**：为什么策略会站着不动，怎么修 | 4 |
 | [05 · 评测协议](docs/05-evaluation.md) | 指标定义、判读阈值、怎么避免"看着像会走" | 5 |
 | [06 · 故障排查](docs/06-troubleshooting.md) | 20 条真实报错的「症状 → 根因 → 修法」 | 随手查 |
+| [07 · 真机配置与零位标定](docs/07-hardware.md) | `duck_config.json` 每个字段的含义，零位错了会怎样 | 6 |
 | [结果报告](reports/RESULTS.md) | 逐方向数据、未达标项与归因 | 最后看 |
 | [开发日志](notes/DEVLOG.md) | 按时间线的踩坑记录，含失败尝试 | 参考 |
 
@@ -126,7 +127,11 @@ python miniduck.py evaluate --policy policy/miniduck_policy.onnx \
 │   ├── 03-training.md
 │   ├── 04-reward-design.md
 │   ├── 05-evaluation.md
-│   └── 06-troubleshooting.md
+│   ├── 06-troubleshooting.md
+│   └── 07-hardware.md        # 真机零位标定
+├── config/
+│   ├── README.md
+│   └── duck_config.json      # 本机标定结果（不可跨机器复制）
 ├── reports/
 │   ├── RESULTS.md            # 结果汇总与归因
 │   └── geometry72.json       # 原始评测数据（72 case 全字段）

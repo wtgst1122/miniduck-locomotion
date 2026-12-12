@@ -1,0 +1,24 @@
+{
+  "imu_upside_down": true,
+  "joints_offsets": {
+    "left_hip_yaw": 2.4850,
+    "left_hip_roll": 0.0997,
+    "left_hip_pitch": 0.8314,
+    "left_knee": -0.1427,
+    "left_ankle": 0.1795,
+    "right_hip_yaw": -0.0061,
+    "right_hip_roll": -0.6780,
+    "right_hip_pitch": -2.0049,
+    "right_knee": 0.6964,
+    "right_ankle": -2.1752
+  },
+  "startup_settle_offsets_rad": {},
+  "expression_features": {
+    "eyes": false,
+    "projector": false,
+    "antennas": false,
+    "speaker": false,
+    "microphone": false,
+    "camera": false
+  }
+}
