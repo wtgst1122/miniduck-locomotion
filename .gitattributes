@@ -1,0 +1,8 @@
+# 统一换行符，避免 Windows 打开时出现 CRLF 警告
+* text=auto eol=lf
+
+# 二进制文件不要做文本转换
+*.onnx binary
+*.mp4  binary
+*.png  binary
+*.pkl  binary

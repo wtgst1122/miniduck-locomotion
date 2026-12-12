@@ -12,7 +12,7 @@
 | 症状 | 第一步检查 | 根因 | 修法 |
 |---|---|---|---|
 | `JAX is not using a GPU` | `python -c "import jax;print(jax.devices())"` | 环境变量缺 `JAX_PLATFORMS` | `export JAX_PLATFORMS=cuda,cpu` |
-| `dnn_support != nullptr` | `ldconfig -p \| grep cudnn` | 系统 cuDNN 抢占了 pip 的 | 见 [§1](#1-dnn_support--nullptr) |
+| `dnn_support != nullptr` | `ldconfig -p \| grep cudnn` | 系统 cuDNN 抢占了 pip 的 | 见 [§1](#1-cudnn-动态库冲突) |
 | `Loaded runtime CuDNN 9.8.0 but compiled with 9.12.0` | `pip list \| grep cudnn` | 同上 | 同上 |
 | `UnavailableInvalidChannel ... pkgs/pro` | `conda config --show channels` | 镜像站下架旧频道 | `--override-channels` |
 | `PackagesNotFoundError: python=3.13.11` | `conda search python` | 频道里没有该小版本 | 降到 `python=3.13` |
@@ -55,7 +55,7 @@
 
 ## 详解：五个最耗时的坑
 
-### 1. cuDNN 动态库冲突（dnn_support 报错）
+### 1. cuDNN 动态库冲突
 
 **完整报错**
 
