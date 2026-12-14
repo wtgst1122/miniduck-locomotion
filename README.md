@@ -1,17 +1,24 @@
-# MiniDuck 双足机器人 · Sim2Real 强化学习训练文档集
+# MiniDuck 双足机器人 · PPO 训练、仿真评测与实机测试
 
 **香港中文大学 ROSE5720 实验机器人学 · 2026.10 – 2026.12 · 个人项目**
 
-> 10 自由度双足机器人从随机权重训练到真机可部署 ONNX 策略的完整工程记录：
-> **环境搭建 → 奖励设计 → 训练 → 导出校验 → 量化评测**。
->
-> 本仓库以**文档**为主体，代码作为证据，结果作为验收依据。
+记录一台 10 自由度双足机器人的两次实验。实机录像展示短时移动和失衡过程，仿真评测用另一份 PPO 策略检验六个方向的指令跟踪能力。
+
+## 实机测试 · 14.2 秒
+
+[![实机测试四帧：起始姿态、移动中、失衡前、倾倒后](assets/figures/hardware-test.jpg)](assets/videos/hardware-test.mp4)
+
+[查看完整录像](assets/videos/hardware-test.mp4) · [实机 ONNX](policy/hardware/miniduck_policy.onnx) · [配套 JSON](policy/hardware/miniduck_policy.json) · [测试记录](reports/RESULTS.md#hardware)
+
+在室内瓷砖地面上，机器人交替移动双脚，机身左右摆动。约 13.3 秒时仍保持站立，约 13.9 秒时倾倒。录像记录了这次短时移动和一次摔倒，实机策略 `000042823680` 仍处于诊断阶段。
+
+## 仿真评测 · 72 个场景
+
+下表和六方向演示对应仿真策略 `000131072000`。两份策略的权重不同，仿真统计仅适用于该版本。
 
 <p align="center">
   <img src="assets/figures/fwd4_grid.png" width="820" alt="前进指令下的 12 帧序列，可见双腿交替支撑">
 </p>
-
-## 30 秒看懂
 
 | 项 | 内容 |
 |---|---|
@@ -23,7 +30,7 @@
 | 部署 | ONNX Runtime 1.24.4，50 Hz，导出 parity 误差 **2.35e-06** |
 | 评测 | 6 方向 × 12 场景 = **72 case**，**0 次摔倒**，**47/72** 的速度跟踪落入验收区间 |
 
-**六方向演示**（各 12 秒，点击下载查看）：
+**六方向仿真演示**（各 12 秒，点击下载查看）：
 
 | 前进 | 后退 | 左移 | 右移 | 左转 | 右转 |
 |---|---|---|---|---|---|
@@ -44,7 +51,7 @@
 
 - ❌ 不是完整训练框架的源码分发。训练主体属于课程/第三方工程（Brax、MuJoCo Playground、Open Duck），本仓库不重新分发。
 - ❌ 不包含原始机器人模型、课程讲义和他人代码。
-- ✅ 只包含：**我自己写的文档、分析、评测报告、训练产物（ONNX / 视频 / JSON）**。
+- 另附实机测试录像及对应的 ONNX 与 JSON，见 [实机测试记录](reports/RESULTS.md#hardware)。
 
 ---
 
@@ -87,11 +94,11 @@ python miniduck.py evaluate --policy policy/miniduck_policy.onnx \
 
 ---
 
-## 结果摘要
+## 仿真结果摘要
 
 评测套件 `geometry72`（6 个指令方向 × 12 个场景，含初相位与地形扰动）：
 
-| 指令 | progress_ratio | 航向误差 | 横漂 | 抬脚峰值 | 摔倒 | 达标 |
+| 指令 | progress_ratio | 航向误差 | 横漂 | 抬脚峰值 | 摔倒 | 跟踪比达标 |
 |---|---|---|---|---|---|---|
 | 前进 +0.04 m/s | **+0.60** | 3.0° | 1.72 cm | 1.32 mm | 0 | **11/12** |
 | 后退 −0.04 m/s | +0.13 | 2.1° | 0.43 cm | 0.00 mm | 0 | 0/12 |
@@ -137,9 +144,10 @@ python miniduck.py evaluate --policy policy/miniduck_policy.onnx \
 │   └── geometry72.json       # 原始评测数据（72 case 全字段）
 ├── policy/
 │   ├── miniduck_policy.onnx  # 训练策略（parity 2.35e-06）
-│   └── miniduck_policy.json  # 策略契约：维度、时序、归一化
+│   ├── miniduck_policy.json  # 仿真策略契约
+│   └── hardware/             # 实机测试用 ONNX 和配套 JSON
 ├── assets/
-│   ├── videos/               # 六方向 12 秒演示
+│   ├── videos/               # 实机原片和六方向仿真演示
 │   └── figures/              # 序列帧图
 └── notes/
     └── DEVLOG.md             # 按时间线的踩坑日志
